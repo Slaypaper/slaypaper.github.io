@@ -3,23 +3,23 @@
   --accent2: #7c5cff;
   --radius: 18px;
   --font: "Google Sans", "Google Sans Flex", "Product Sans", system-ui, sans-serif;
-  /* dark mode (default) */
-  --bg: #0b0b14;
-  --panel: #14141f;
-  --text: #ecebf5;
-  --muted: #9a98b0;
-  --line: rgba(255,255,255,.1);
-}
-html[data-mode="light"] {
+  /* light mode (default) */
   --bg: #f6f5fb;
   --panel: #ffffff;
   --text: #1b1a2b;
   --muted: #625f7a;
   --line: rgba(0,0,0,.12);
 }
+html[data-mode="dark"] {
+  --bg: #0b0b14;
+  --panel: #14141f;
+  --text: #ecebf5;
+  --muted: #9a98b0;
+  --line: rgba(255,255,255,.1);
+}
 html[data-font="times"] { --font: "Times New Roman", Times, serif; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font);
   text-align: center;
@@ -164,10 +164,35 @@ footer { color: var(--muted); padding: 40px 6vw; border-top: 1px solid var(--lin
 .fonts button.active { border-color: var(--accent); background: var(--line); }
 
 @media (max-width: 720px) {
-  .nav { grid-template-columns: auto 1fr; }
-  .nav nav { display: none; }
-  .side-arrow { width: 44px; height: 44px; font-size: 1.8rem; }
-  .slide { padding: 0 64px; }
+  .construction-bar { font-size: .8rem; padding: 7px 12px; }
+  .nav {
+    grid-template-columns: 1fr auto; grid-template-areas: "logo right" "links links";
+    gap: 8px 12px; padding: 10px 16px;
+  }
+  .logo { grid-area: logo; font-size: 1.35rem; }
+  .nav-right { grid-area: right; }
+  .nav nav { grid-area: links; justify-content: center; gap: 6px; }
+  .nav nav a { padding: 6px 14px; border-radius: 999px; }
+  .nav nav a.current { background: var(--line); }
+  .arrow { width: 44px; height: 44px; }
+  .carousel { height: 62vh; min-height: 360px; }
+  .slide { padding: 0 60px; }
+  .slide p { font-size: 1rem; }
+  .side-arrow { width: 40px; height: 40px; font-size: 1.6rem; left: auto; }
+  .side-arrow.left { left: 8px; }
+  .side-arrow.right { right: 8px; }
+  .dots { bottom: 16px; }
+  .hero { padding: 6vh 20px 2vh; }
+  .page-head { padding: 6vh 20px 1vh; }
+  .section { padding: 6vh 18px; }
+  .card { padding: 20px; }
+  .settings { left: 16px; right: 16px; width: auto; top: auto; bottom: 16px; max-height: 80vh; overflow-y: auto; }
+  .btn { padding: 14px 24px; }
+  footer { padding: 32px 18px calc(32px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .slide { padding: 0 52px; }
+  .badge { font-size: .7rem; padding: 3px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

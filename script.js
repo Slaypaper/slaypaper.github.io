@@ -79,8 +79,8 @@ carousel.addEventListener("touchend", (e) => {
   startX = null;
 });
 // Pause while hovering
-carousel.addEventListener("mouseenter", () => { if (!pauseBtn.dataset.manual) paused = true; });
-carousel.addEventListener("mouseleave", () => { if (pauseBtn.innerHTML.includes("10073")) paused = false; });
+carousel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
+carousel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && pauseBtn.innerHTML.includes("10073")) paused = false; });
 
 go(0);
 requestAnimationFrame(tick);

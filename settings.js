@@ -6,8 +6,9 @@
     <h3>Settings</h3>
     <p class="label">Mode</p>
     <div class="fonts" id="modes">
-      <button data-mode="dark">&#9790; Dark</button>
       <button data-mode="light">&#9728; Light</button>
+      <button data-mode="dark">&#9790; Dark</button>
+      <button data-mode="device">&#128187; Device</button>
     </div>
     <p class="label">Colour theme</p>
     <div class="swatches" id="swatches"></div>
@@ -59,13 +60,18 @@ settingsBtn.onclick = () => {
   settings.hidden = !settings.hidden;
   settingsBtn.setAttribute("aria-expanded", String(!settings.hidden));
 };
-function applyMode(m) {
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+let modeChoice = "light";
+function applyMode(choice) {
+  modeChoice = choice;
+  const m = choice === "device" ? (darkQuery.matches ? "dark" : "light") : choice;
   root.dataset.mode = m;
-  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
-  save("mode", m);
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === choice));
+  save("mode", choice);
 }
 document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => applyMode(b.dataset.mode)));
-applyMode(load("mode") || "dark");
+darkQuery.addEventListener("change", () => { if (modeChoice === "device") applyMode("device"); });
+applyMode(load("mode") || "light");
 applyTheme(load("theme") || "Sunset");
 applyFont(load("font") || "google");
 
