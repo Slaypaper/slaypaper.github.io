@@ -85,3 +85,44 @@ carousel.addEventListener("mouseleave", () => { if (pauseBtn.innerHTML.includes(
 document.getElementById("year").textContent = new Date().getFullYear();
 go(0);
 requestAnimationFrame(tick);
+
+// ---- Settings: colour theme + font (saved in this browser) ---------------
+const THEMES = {
+  Sunset:  { accent: "#ff4d8d", accent2: "#7c5cff", bg: "#0b0b14", panel: "#14141f", text: "#ecebf5", muted: "#9a98b0" },
+  Ocean:   { accent: "#22d3ee", accent2: "#3b82f6", bg: "#06121f", panel: "#0d1f33", text: "#e6f4ff", muted: "#8fb0c9" },
+  Forest:  { accent: "#34d399", accent2: "#84cc16", bg: "#08140e", panel: "#10241a", text: "#e8f7ee", muted: "#8fb5a0" },
+  Candy:   { accent: "#f472b6", accent2: "#fb923c", bg: "#fff7fb", panel: "#ffffff", text: "#2b1b2e", muted: "#7a6580" },
+  Mono:    { accent: "#e5e5e5", accent2: "#737373", bg: "#0a0a0a", panel: "#171717", text: "#fafafa", muted: "#a3a3a3" },
+};
+const root = document.documentElement;
+const swatches = document.getElementById("swatches");
+const settings = document.getElementById("settings");
+const settingsBtn = document.getElementById("settingsBtn");
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const load = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+function applyTheme(name) {
+  const t = THEMES[name] || THEMES.Sunset;
+  for (const k in t) root.style.setProperty("--" + k, t[k]);
+  [...swatches.children].forEach((b) => b.classList.toggle("active", b.title === name));
+  save("theme", name);
+}
+function applyFont(f) {
+  root.dataset.font = f;
+  document.querySelectorAll("#fonts button").forEach((b) => b.classList.toggle("active", b.dataset.font === f));
+  save("font", f);
+}
+Object.entries(THEMES).forEach(([name, t]) => {
+  const b = document.createElement("button");
+  b.title = name; b.setAttribute("aria-label", name + " theme");
+  b.style.background = `linear-gradient(135deg, ${t.accent}, ${t.accent2})`;
+  b.onclick = () => applyTheme(name);
+  swatches.appendChild(b);
+});
+document.querySelectorAll("#fonts button").forEach((b) => (b.onclick = () => applyFont(b.dataset.font)));
+settingsBtn.onclick = () => {
+  settings.hidden = !settings.hidden;
+  settingsBtn.setAttribute("aria-expanded", String(!settings.hidden));
+};
+applyTheme(load("theme") || "Sunset");
+applyFont(load("font") || "google");
