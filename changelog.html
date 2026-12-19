@@ -33,12 +33,13 @@
     <section class="page-head">
       <p class="eyebrow">Changelog</p>
       <h1>What's new</h1>
-      <p class="lead">Every update to Slaypaper, newest first.</p>
+      <p class="lead">See the latest update, or browse everything that has changed over time.</p>
       <div class="version-card"><span class="badge big">Beta v0.2</span><p class="muted">Current version</p></div>
     </section>
 
     <section class="section changelog">
-      <article class="card cl">
+      <p class="label-top">Latest update</p>
+      <article class="card cl latest">
         <h3>Beta v0.2 <small>Dec 19, 2026</small></h3>
         <ul>
           <li>Details and Changelog now have their own pages</li>
@@ -47,24 +48,34 @@
         </ul>
       </article>
 
-      <article class="card cl">
-        <h3>Beta v0.1 <small>Dec 19, 2026</small></h3>
-        <ul>
-          <li>Big featured banner at the top of the home page</li>
-          <li>Switch between light and dark mode</li>
-          <li>Slaypaper logo added to the top left</li>
-          <li>New version and changelog section</li>
-        </ul>
-      </article>
+      <button id="historyBtn" class="btn primary" aria-expanded="false" aria-controls="history">View all past updates</button>
 
-      <article class="card cl">
-        <h3>Alpha v1 <small>Dec 19, 2026</small></h3>
-        <ul>
-          <li>First version of the site</li>
-          <li>Announcements that scroll by themselves (use the arrows to move around)</li>
-          <li>Choose a colour theme and a font</li>
-        </ul>
-      </article>
+      <div id="history" class="history" hidden>
+        <h2>Update history</h2>
+        <div class="grid">
+          <article class="card cl">
+            <h3>Beta v0.1</h3>
+            <p class="date">Dec 19, 2026</p>
+            <p class="summary">Gave the home page a big featured banner and added light and dark mode, plus the Slaypaper logo.</p>
+            <ul>
+              <li>Big featured banner on the home page</li>
+              <li>Light and dark mode</li>
+              <li>Slaypaper logo in the top left</li>
+              <li>New version and changelog section</li>
+            </ul>
+          </article>
+          <article class="card cl">
+            <h3>Alpha v1</h3>
+            <p class="date">Dec 19, 2026</p>
+            <p class="summary">The very first version of the site, with announcements that scroll by themselves.</p>
+            <ul>
+              <li>First version of the site</li>
+              <li>Announcements that scroll on their own (use the arrows to move around)</li>
+              <li>Choose a colour theme and a font</li>
+            </ul>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -73,5 +84,14 @@
   </footer>
 
   <script src="settings.js"></script>
+  <script>
+    const hb = document.getElementById("historyBtn"), hist = document.getElementById("history");
+    hb.onclick = () => {
+      hist.hidden = !hist.hidden;
+      hb.textContent = hist.hidden ? "View all past updates" : "Hide past updates";
+      hb.setAttribute("aria-expanded", String(!hist.hidden));
+      if (!hist.hidden) hist.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  </script>
 </body>
 </html>

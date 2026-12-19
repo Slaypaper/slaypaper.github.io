@@ -179,3 +179,14 @@ footer { color: var(--muted); padding: 40px 6vw; border-top: 1px solid var(--lin
 .link { color: var(--accent); text-decoration: underline; }
 .cl h3 small { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 8px; }
 a.badge:hover { background: var(--accent); color: #fff; }
+
+.label-top { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.changelog { align-items: center; }
+.changelog .latest { width: 100%; }
+.changelog > .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; margin-top: 6px; }
+.history { width: 100%; margin-top: 28px; scroll-margin-top: 90px; }
+.history[hidden] { display: none; }
+.history h2 { margin-bottom: 16px; }
+.cl .date { font-size: .85rem; margin-bottom: 8px; }
+.cl .summary { color: var(--text); margin-bottom: 10px; }
+.history .cl ul { margin-top: 4px; font-size: .95rem; }
