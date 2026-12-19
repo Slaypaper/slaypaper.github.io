@@ -1,6 +1,7 @@
 // ---- CUSTOMIZE HERE ------------------------------------------------------
 // Feature announcements: each entry becomes one slide.
 const FEATURES = [
+  { tag: "Welcome", icon: "📰", title: "Welcome to Slaypaper", text: "Our newspaper's new website. We're still building it, so check back for news, updates and announcements.", gradient: "linear-gradient(135deg,#1b1a2b,#7c5cff)" },
   { tag: "Current version", icon: "🏷️", title: "Beta v0.2", text: "Details and the Changelog now each have their own page, and the update notes are easier to read.", gradient: "linear-gradient(135deg,#3a1c8f,#c4306f)" },
   { tag: "Look", icon: "🎨", title: "Make it look your way", text: "Open the settings button at the top to pick light, dark or your device's mode, a colour theme and a font.", gradient: "linear-gradient(135deg,#0f4c81,#7c5cff)" },
   { tag: "Updates", icon: "📋", title: "See what's new", text: "The Changelog shows the latest update, and you can browse every past version from there.", gradient: "linear-gradient(135deg,#0d6b57,#2bb3a3)" },
