@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog - Slaypaper</title>
+  <meta name="description" content="What's new on Slaypaper">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="construction-bar" role="status">
+    <span class="dot"></span>
+    Website under construction &mdash; things may change or break.
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Slay<span>paper</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="details.html">Details</a>
+      <a href="changelog.html" class="current">Changelog</a>
+    </nav>
+    <div class="nav-right">
+      <a class="badge" href="changelog.html" title="See what's new">Beta v0.2</a>
+      <button id="settingsBtn" class="arrow" aria-label="Open settings" aria-expanded="false">&#9881;</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Changelog</p>
+      <h1>What's new</h1>
+      <p class="lead">Every update to Slaypaper, newest first.</p>
+      <div class="version-card"><span class="badge big">Beta v0.2</span><p class="muted">Current version</p></div>
+    </section>
+
+    <section class="section changelog">
+      <article class="card cl">
+        <h3>Beta v0.2 <small>Dec 19, 2026</small></h3>
+        <ul>
+          <li>Details and Changelog now have their own pages</li>
+          <li>Easier-to-read update notes (like this one!)</li>
+          <li>Small tidy-ups across the site</li>
+        </ul>
+      </article>
+
+      <article class="card cl">
+        <h3>Beta v0.1 <small>Dec 19, 2026</small></h3>
+        <ul>
+          <li>Big featured banner at the top of the home page</li>
+          <li>Switch between light and dark mode</li>
+          <li>Slaypaper logo added to the top left</li>
+          <li>New version and changelog section</li>
+        </ul>
+      </article>
+
+      <article class="card cl">
+        <h3>Alpha v1 <small>Dec 19, 2026</small></h3>
+        <ul>
+          <li>First version of the site</li>
+          <li>Announcements that scroll by themselves (use the arrows to move around)</li>
+          <li>Choose a colour theme and a font</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Slaypaper &middot; Beta v0.2 &middot; Under construction</p>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+// Builds the settings panel and applies saved look-and-feel on every page.
+(function () {
+  const panel = document.createElement("aside");
+  panel.id = "settings"; panel.className = "settings"; panel.hidden = true;
+  panel.innerHTML = `
+    <h3>Settings</h3>
+    <p class="label">Mode</p>
+    <div class="fonts" id="modes">
+      <button data-mode="dark">&#9790; Dark</button>
+      <button data-mode="light">&#9728; Light</button>
+    </div>
+    <p class="label">Colour theme</p>
+    <div class="swatches" id="swatches"></div>
+    <p class="label">Font</p>
+    <div class="fonts" id="fonts">
+      <button data-font="google">Google Sans</button>
+      <button data-font="times">Times New Roman</button>
+    </div>`;
+  document.body.appendChild(panel);
+  const yr = document.getElementById("year");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+// ---- Settings: colour theme + font (saved in this browser) ---------------
+const THEMES = {
+  Sunset: { accent: "#ff4d8d", accent2: "#7c5cff" },
+  Ocean:  { accent: "#22d3ee", accent2: "#3b82f6" },
+  Forest: { accent: "#34d399", accent2: "#84cc16" },
+  Candy:  { accent: "#f472b6", accent2: "#fb923c" },
+  Mono:   { accent: "#9ca3af", accent2: "#4b5563" },
+};
+const root = document.documentElement;
+const swatches = document.getElementById("swatches");
+const settings = document.getElementById("settings");
+const settingsBtn = document.getElementById("settingsBtn");
+const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const load = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+
+function applyTheme(name) {
+  const t = THEMES[name] || THEMES.Sunset;
+  root.style.setProperty("--accent", t.accent);
+  root.style.setProperty("--accent2", t.accent2);
+  [...swatches.children].forEach((b) => b.classList.toggle("active", b.title === name));
+  save("theme", name);
+}
+function applyFont(f) {
+  root.dataset.font = f;
+  document.querySelectorAll("#fonts button").forEach((b) => b.classList.toggle("active", b.dataset.font === f));
+  save("font", f);
+}
+Object.entries(THEMES).forEach(([name, t]) => {
+  const b = document.createElement("button");
+  b.title = name; b.setAttribute("aria-label", name + " theme");
+  b.style.background = `linear-gradient(135deg, ${t.accent}, ${t.accent2})`;
+  b.onclick = () => applyTheme(name);
+  swatches.appendChild(b);
+});
+document.querySelectorAll("#fonts button").forEach((b) => (b.onclick = () => applyFont(b.dataset.font)));
+settingsBtn.onclick = () => {
+  settings.hidden = !settings.hidden;
+  settingsBtn.setAttribute("aria-expanded", String(!settings.hidden));
+};
+function applyMode(m) {
+  root.dataset.mode = m;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+  save("mode", m);
+}
+document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => applyMode(b.dataset.mode)));
+applyMode(load("mode") || "dark");
+applyTheme(load("theme") || "Sunset");
+applyFont(load("font") || "google");
+
+
+})();

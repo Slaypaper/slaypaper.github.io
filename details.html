@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Details - Slaypaper</title>
+  <meta name="description" content="Details about Slaypaper">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="construction-bar" role="status">
+    <span class="dot"></span>
+    Website under construction &mdash; things may change or break.
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Slay<span>paper</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="details.html" class="current">Details</a>
+      <a href="changelog.html">Changelog</a>
+    </nav>
+    <div class="nav-right">
+      <a class="badge" href="changelog.html" title="See what's new">Beta v0.2</a>
+      <button id="settingsBtn" class="arrow" aria-label="Open settings" aria-expanded="false">&#9881;</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <p class="eyebrow">Details</p>
+      <h1>About this site</h1>
+      <p class="lead">Quick facts about where Slaypaper is right now.</p>
+    </section>
+
+    <section class="section">
+      <div class="grid">
+        <div class="card"><h3>Version</h3><p>Beta v0.2</p></div>
+        <div class="card"><h3>Status</h3><p>Under construction. Most content is placeholder for now.</p></div>
+        <div class="card"><h3>Make it yours</h3><p>Use the settings button (&#9881;) at the top to switch between light and dark, pick a colour theme, and choose your font.</p></div>
+        <div class="card"><h3>What's new</h3><p>See every update on the <a class="link" href="changelog.html">changelog page</a>.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Slaypaper &middot; Beta v0.2 &middot; Under construction</p>
+  </footer>
+
+  <script src="settings.js"></script>
+</body>
+</html>
