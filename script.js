@@ -1,10 +1,10 @@
 // ---- CUSTOMIZE HERE ------------------------------------------------------
-// Edit, add, or remove feature announcements. Each one becomes a slide.
+// Feature announcements: each entry becomes one slide.
 const FEATURES = [
-  { tag: "New", icon: "✨", title: "Welcome to Slaypaper", text: "Beta v0.2 is live. This is a placeholder announcement you can edit.", gradient: "linear-gradient(135deg,#3a1c8f,#c4306f)" },
-  { tag: "Coming soon", icon: "🚀", title: "Big features on the way", text: "Describe an upcoming feature here. Short and punchy works best.", gradient: "linear-gradient(135deg,#0f4c81,#7c5cff)" },
-  { tag: "Update", icon: "🛠️", title: "Under construction", text: "We're building things out. Expect changes, rough edges, and fast progress.", gradient: "linear-gradient(135deg,#7a2a14,#e8a13a)" },
-  { tag: "Community", icon: "💬", title: "Your feedback matters", text: "Tell us what you want to see next. Add a link or contact here later.", gradient: "linear-gradient(135deg,#0d6b57,#2bb3a3)" },
+  { tag: "Current version", icon: "🏷️", title: "Beta v0.2", text: "Details and the Changelog now each have their own page, and the update notes are easier to read.", gradient: "linear-gradient(135deg,#3a1c8f,#c4306f)" },
+  { tag: "Look", icon: "🎨", title: "Make it look your way", text: "Open the settings button at the top to pick light, dark or your device's mode, a colour theme and a font.", gradient: "linear-gradient(135deg,#0f4c81,#7c5cff)" },
+  { tag: "Updates", icon: "📋", title: "See what's new", text: "The Changelog shows the latest update, and you can browse every past version from there.", gradient: "linear-gradient(135deg,#0d6b57,#2bb3a3)" },
+  { tag: "Status", icon: "🚧", title: "Still under construction", text: "Slaypaper is in Beta. Some things will change or break while we keep building.", gradient: "linear-gradient(135deg,#7a2a14,#e8a13a)" },
 ];
 const AUTO_SCROLL_MS = 5000; // time per slide
 // --------------------------------------------------------------------------
