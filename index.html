@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slaypaper</title>
+  <meta name="description" content="Slaypaper - Alpha v1. Website under construction.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="construction-bar" role="status">
+    <span class="dot"></span>
+    Website under construction &mdash; things may change or break.
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="#top">Slay<span>paper</span></a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#details">Details</a>
+      <a href="#about">About</a>
+    </nav>
+    <span class="badge">Alpha v1</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Alpha v1 &bull; Template</p>
+      <h1>Slaypaper<br><span class="grad">Make it yours.</span></h1>
+      <p class="lead">A clean starting point for the Slaypaper site. Placeholder content for now &mdash; the real thing is coming soon.</p>
+      <div class="cta">
+        <a class="btn primary" href="#features">See what's new</a>
+        <a class="btn ghost" href="#details">Details</a>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-head">
+        <h2>Feature announcements</h2>
+        <div class="controls">
+          <button id="prev" class="arrow" aria-label="Previous feature">&#8592;</button>
+          <button id="pause" class="arrow" aria-label="Pause auto scroll">&#10073;&#10073;</button>
+          <button id="next" class="arrow" aria-label="Next feature">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Feature announcements">
+        <div class="track" id="track"></div>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="dots" id="dots"></div>
+    </section>
+
+    <section id="details" class="section">
+      <h2>Details</h2>
+      <div class="grid">
+        <div class="card"><h3>Version</h3><p>Alpha v1 &mdash; first template build.</p></div>
+        <div class="card"><h3>Status</h3><p>Under construction. Content is placeholder.</p></div>
+        <div class="card"><h3>Customizable</h3><p>Edit the <code>FEATURES</code> list in <code>script.js</code> to change the announcements.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p class="lead">Replace this with a short description of what Slaypaper is.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Slaypaper &middot; Alpha v1 &middot; Under construction</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
