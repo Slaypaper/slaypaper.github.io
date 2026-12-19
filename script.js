@@ -7,7 +7,7 @@ const FEATURES = [
   { tag: "Updates", icon: "📋", title: "See what's new", text: "The Changelog shows the latest update, and you can browse every past version from there.", gradient: "linear-gradient(135deg,#0d6b57,#2bb3a3)" },
   { tag: "Status", icon: "🚧", title: "Still under construction", text: "Slaypaper is in Beta. Some things will change or break while we keep building.", gradient: "linear-gradient(135deg,#7a2a14,#e8a13a)" },
 ];
-const AUTO_SCROLL_MS = 5000; // time per slide
+const AUTO_SCROLL_MS = 9000; // time per slide
 // --------------------------------------------------------------------------
 
 const track = document.getElementById("track");
