@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slaypaper</title>
-  <meta name="description" content="Slaypaper - Alpha v1. Website under construction.">
+  <meta name="description" content="Slaypaper - Beta v0.1. Website under construction.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;800&display=swap" rel="stylesheet">
@@ -21,16 +21,22 @@
     <nav>
       <a href="#features">Features</a>
       <a href="#details">Details</a>
+      <a href="#changelog">Changelog</a>
       <a href="#about">About</a>
     </nav>
     <div class="nav-right">
-      <span class="badge">Alpha v1</span>
+      <span class="badge">Beta v0.1</span>
       <button id="settingsBtn" class="arrow" aria-label="Open settings" aria-expanded="false">&#9881;</button>
     </div>
   </header>
 
   <aside id="settings" class="settings" hidden>
     <h3>Settings</h3>
+    <p class="label">Mode</p>
+    <div class="fonts" id="modes">
+      <button data-mode="dark">&#9790; Dark</button>
+      <button data-mode="light">&#9728; Light</button>
+    </div>
     <p class="label">Colour theme</p>
     <div class="swatches" id="swatches"></div>
     <p class="label">Font</p>
@@ -41,40 +47,43 @@
   </aside>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow">Alpha v1 &bull; Template</p>
-      <h1>Slaypaper<br><span class="grad">Make it yours.</span></h1>
-      <p class="lead">A clean starting point for the Slaypaper site. Placeholder content for now &mdash; the real thing is coming soon.</p>
-      <div class="cta">
-        <a class="btn primary" href="#features">See what's new</a>
-        <a class="btn ghost" href="#details">Details</a>
+    <section id="features" class="showcase">
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Feature announcements">
+        <div class="track" id="track"></div>
+        <button id="prev" class="side-arrow left" aria-label="Previous feature">&#8249;</button>
+        <button id="next" class="side-arrow right" aria-label="Next feature">&#8250;</button>
+        <button id="pause" class="pause" aria-label="Pause auto scroll">&#10073;&#10073;</button>
+        <div class="dots" id="dots"></div>
+        <div class="progress"><div id="bar"></div></div>
       </div>
     </section>
 
-    <section id="features" class="section">
-      <div class="section-head">
-        <h2>Feature announcements</h2>
+    <section class="hero">
+      <p class="eyebrow">Beta v0.1 &bull; Template</p>
+      <h1>Slaypaper<br><span class="grad">Make it yours.</span></h1>
+      <p class="lead">A clean starting point for the Slaypaper site. Placeholder content for now &mdash; the real thing is coming soon.</p>
+      <div class="cta">
+        <a class="btn primary" href="#changelog">What's new</a>
+        <a class="btn ghost" href="#details">Details</a>
       </div>
-      <div class="controls">
-          <button id="prev" class="arrow" aria-label="Previous feature">&#8592;</button>
-          <button id="pause" class="arrow" aria-label="Pause auto scroll">&#10073;&#10073;</button>
-          <button id="next" class="arrow" aria-label="Next feature">&#8594;</button>
-      </div>
-
-      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Feature announcements">
-        <div class="track" id="track"></div>
-      </div>
-      <div class="progress"><div id="bar"></div></div>
-      <div class="dots" id="dots"></div>
     </section>
 
     <section id="details" class="section">
       <h2>Details</h2>
       <div class="grid">
-        <div class="card"><h3>Version</h3><p>Alpha v1 &mdash; first template build.</p></div>
         <div class="card"><h3>Status</h3><p>Under construction. Content is placeholder.</p></div>
-        <div class="card"><h3>Customizable</h3><p>Edit the <code>FEATURES</code> list in <code>script.js</code> to change the announcements.</p></div>
+        <div class="card"><h3>Customizable</h3><p>Pick a colour theme, light or dark mode, and a font in Settings (&#9881;).</p></div>
+        <div class="card"><h3>Edit it</h3><p>Change the <code>FEATURES</code> list in <code>script.js</code> to update the announcements.</p></div>
       </div>
+    </section>
+
+    <section id="changelog" class="section">
+      <h2>Version &amp; changelog</h2>
+      <div class="version-card">
+        <span class="badge big">Beta v0.1</span>
+        <p class="muted">Current version</p>
+      </div>
+      <div class="changelog" id="changelogList"></div>
     </section>
 
     <section id="about" class="section">
@@ -84,7 +93,7 @@
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Slaypaper &middot; Alpha v1 &middot; Under construction</p>
+    <p>&copy; <span id="year"></span> Slaypaper &middot; Beta v0.1 &middot; Under construction</p>
   </footer>
 
   <script src="script.js"></script>

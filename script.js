@@ -1,10 +1,14 @@
 // ---- CUSTOMIZE HERE ------------------------------------------------------
 // Edit, add, or remove feature announcements. Each one becomes a slide.
 const FEATURES = [
-  { tag: "New", icon: "✨", title: "Welcome to Slaypaper", text: "Alpha v1 is live. This is a placeholder announcement you can edit.", gradient: "linear-gradient(135deg,#3a1c8f,#c4306f)" },
+  { tag: "New", icon: "✨", title: "Welcome to Slaypaper", text: "Beta v0.1 is live. This is a placeholder announcement you can edit.", gradient: "linear-gradient(135deg,#3a1c8f,#c4306f)" },
   { tag: "Coming soon", icon: "🚀", title: "Big features on the way", text: "Describe an upcoming feature here. Short and punchy works best.", gradient: "linear-gradient(135deg,#0f4c81,#7c5cff)" },
   { tag: "Update", icon: "🛠️", title: "Under construction", text: "We're building things out. Expect changes, rough edges, and fast progress.", gradient: "linear-gradient(135deg,#7a2a14,#e8a13a)" },
   { tag: "Community", icon: "💬", title: "Your feedback matters", text: "Tell us what you want to see next. Add a link or contact here later.", gradient: "linear-gradient(135deg,#0d6b57,#2bb3a3)" },
+];
+const CHANGELOG = [
+  { version: "Beta v0.1", date: "2026-12-19", notes: ["Moved to Beta", "Big hero-style feature carousel at the top", "Light and dark mode", "Logo in the top left", "Version and changelog section"] },
+  { version: "Alpha v1", date: "2026-12-19", notes: ["First template build", "Auto-scrolling feature announcements", "Colour themes and font setting"] },
 ];
 const AUTO_SCROLL_MS = 5000; // time per slide
 // --------------------------------------------------------------------------
@@ -88,11 +92,11 @@ requestAnimationFrame(tick);
 
 // ---- Settings: colour theme + font (saved in this browser) ---------------
 const THEMES = {
-  Sunset:  { accent: "#ff4d8d", accent2: "#7c5cff", bg: "#0b0b14", panel: "#14141f", text: "#ecebf5", muted: "#9a98b0" },
-  Ocean:   { accent: "#22d3ee", accent2: "#3b82f6", bg: "#06121f", panel: "#0d1f33", text: "#e6f4ff", muted: "#8fb0c9" },
-  Forest:  { accent: "#34d399", accent2: "#84cc16", bg: "#08140e", panel: "#10241a", text: "#e8f7ee", muted: "#8fb5a0" },
-  Candy:   { accent: "#f472b6", accent2: "#fb923c", bg: "#fff7fb", panel: "#ffffff", text: "#2b1b2e", muted: "#7a6580" },
-  Mono:    { accent: "#e5e5e5", accent2: "#737373", bg: "#0a0a0a", panel: "#171717", text: "#fafafa", muted: "#a3a3a3" },
+  Sunset: { accent: "#ff4d8d", accent2: "#7c5cff" },
+  Ocean:  { accent: "#22d3ee", accent2: "#3b82f6" },
+  Forest: { accent: "#34d399", accent2: "#84cc16" },
+  Candy:  { accent: "#f472b6", accent2: "#fb923c" },
+  Mono:   { accent: "#9ca3af", accent2: "#4b5563" },
 };
 const root = document.documentElement;
 const swatches = document.getElementById("swatches");
@@ -103,7 +107,8 @@ const load = (k) => { try { return localStorage.getItem(k); } catch (e) { return
 
 function applyTheme(name) {
   const t = THEMES[name] || THEMES.Sunset;
-  for (const k in t) root.style.setProperty("--" + k, t[k]);
+  root.style.setProperty("--accent", t.accent);
+  root.style.setProperty("--accent2", t.accent2);
   [...swatches.children].forEach((b) => b.classList.toggle("active", b.title === name));
   save("theme", name);
 }
@@ -124,5 +129,25 @@ settingsBtn.onclick = () => {
   settings.hidden = !settings.hidden;
   settingsBtn.setAttribute("aria-expanded", String(!settings.hidden));
 };
+function applyMode(m) {
+  root.dataset.mode = m;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+  save("mode", m);
+}
+document.querySelectorAll("#modes button").forEach((b) => (b.onclick = () => applyMode(b.dataset.mode)));
+applyMode(load("mode") || "dark");
 applyTheme(load("theme") || "Sunset");
 applyFont(load("font") || "google");
+
+// ---- Changelog -----------------------------------------------------------
+const clEl = document.getElementById("changelogList");
+CHANGELOG.forEach((c) => {
+  const d = document.createElement("div");
+  d.className = "card cl";
+  const h = document.createElement("h3");
+  h.textContent = c.version + " \u00b7 " + c.date;
+  const ul = document.createElement("ul");
+  c.notes.forEach((n) => { const li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+  d.append(h, ul);
+  clEl.appendChild(d);
+});
