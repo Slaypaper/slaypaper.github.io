@@ -1,7 +1,7 @@
 // Builds the settings panel and applies saved look-and-feel on every page.
 (function () {
   const panel = document.createElement("aside");
-  panel.id = "settings"; panel.className = "settings"; panel.hidden = true;
+  panel.id = "settings"; panel.className = "settings"; 
   panel.innerHTML = `
     <h3>Settings</h3>
     <p class="label">Mode</p>
@@ -56,10 +56,16 @@ Object.entries(THEMES).forEach(([name, t]) => {
   swatches.appendChild(b);
 });
 document.querySelectorAll("#fonts button").forEach((b) => (b.onclick = () => applyFont(b.dataset.font)));
-settingsBtn.onclick = () => {
-  settings.hidden = !settings.hidden;
-  settingsBtn.setAttribute("aria-expanded", String(!settings.hidden));
-};
+function setOpen(open) {
+  settings.classList.toggle("open", open);
+  settingsBtn.setAttribute("aria-expanded", String(open));
+}
+settingsBtn.onclick = (e) => { e.stopPropagation(); setOpen(!settings.classList.contains("open")); };
+// click anywhere outside the panel closes it; clicks inside keep it open
+document.addEventListener("click", (e) => {
+  if (!settings.contains(e.target)) setOpen(false);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 let modeChoice = "light";
 function applyMode(choice) {
