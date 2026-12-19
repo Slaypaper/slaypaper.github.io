@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Slaypaper</title>
-  <meta name="description" content="Slaypaper - Beta v0.2. Website under construction.">
+  <meta name="description" content="Slaypaper - a newspaper. Beta v0.2. Website under construction.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;600;800&display=swap" rel="stylesheet">
@@ -16,11 +16,13 @@
         var m = c === "device" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : c;
         document.documentElement.dataset.mode = m;
         document.documentElement.dataset.font = localStorage.getItem("font") || "google";
+        if (sessionStorage.getItem("pt")) document.documentElement.classList.add("is-entering");
       } catch (e) {}
     })();
   </script>
 </head>
 <body>
+  <div class="transition" aria-hidden="true"><span>Slay<b>paper</b></span></div>
   <div class="construction-bar" role="status">
     <span class="dot"></span>
     Website under construction &mdash; things may change or break.
@@ -54,7 +56,7 @@
     <section class="hero">
       <p class="eyebrow">Beta v0.2</p>
       <h1>Slaypaper<br><span class="grad">Now in Beta.</span></h1>
-      <p class="lead">Welcome to the Slaypaper website. We're still building it, so expect new pages and features to show up regularly.</p>
+      <p class="lead">Slaypaper is a newspaper. Our website is still being built, so expect new pages and features to show up regularly.</p>
       <div class="cta">
         <a class="btn primary" href="changelog.html">What's new</a>
         <a class="btn ghost" href="details.html">Details</a>
@@ -63,7 +65,7 @@
 
     <section id="about" class="section">
       <h2>About</h2>
-      <p class="lead">Slaypaper is a project from the Slaypaper team, and this website is where updates, features and announcements will live. Right now you can look through the latest updates, read the details, and customise how the site looks.</p>
+      <p class="lead">Slaypaper is a newspaper. This website is where our news, updates and announcements will live as we build it out. For now you can read the latest site updates, check the details, and customise how the site looks.</p>
     </section>
   </main>
 

@@ -15,7 +15,7 @@ const bar = document.getElementById("bar");
 const pauseBtn = document.getElementById("pause");
 const carousel = document.getElementById("carousel");
 
-let index = 0, paused = false, elapsed = 0, last = performance.now();
+let index = 0, manualPause = false, hoverPause = false, elapsed = 0, last = performance.now();
 
 FEATURES.forEach((f, i) => {
   const s = document.createElement("article");
@@ -43,7 +43,7 @@ function go(i) {
 
 function tick(now) {
   const dt = now - last; last = now;
-  if (!paused) {
+  if (!manualPause && !hoverPause) {
     elapsed += dt;
     if (elapsed >= AUTO_SCROLL_MS) go(index + 1);
   }
@@ -54,9 +54,9 @@ function tick(now) {
 document.getElementById("prev").onclick = () => go(index - 1);
 document.getElementById("next").onclick = () => go(index + 1);
 pauseBtn.onclick = () => {
-  paused = !paused;
-  pauseBtn.innerHTML = paused ? "&#9654;" : "&#10073;&#10073;";
-  pauseBtn.setAttribute("aria-label", paused ? "Resume auto scroll" : "Pause auto scroll");
+  manualPause = !manualPause;
+  pauseBtn.textContent = manualPause ? "\u25B6" : "\u2759\u2759";
+  pauseBtn.setAttribute("aria-label", manualPause ? "Resume auto scroll" : "Pause auto scroll");
 };
 carousel.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") go(index - 1);
@@ -79,8 +79,8 @@ carousel.addEventListener("touchend", (e) => {
   startX = null;
 });
 // Pause while hovering
-carousel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") paused = true; });
-carousel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && pauseBtn.innerHTML.includes("10073")) paused = false; });
+carousel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hoverPause = true; });
+carousel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hoverPause = false; elapsed = Math.min(elapsed, AUTO_SCROLL_MS * 0.5); } });
 
 go(0);
 requestAnimationFrame(tick);

@@ -221,3 +221,19 @@ a.badge:hover { background: var(--accent); color: #fff; }
 .cl .date { font-size: .85rem; margin-bottom: 8px; }
 .cl .summary { color: var(--text); margin-bottom: 10px; }
 .history .cl ul { margin-top: 4px; font-size: .95rem; }
+
+/* page transition */
+.transition {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent2), var(--accent));
+  color: #fff; font-weight: 800; font-size: clamp(2rem, 8vw, 4rem); letter-spacing: -.03em;
+  transform: translateX(-101%);
+}
+.transition b { font-weight: 800; opacity: .75; }
+html.is-leaving .transition { transform: translateX(0); transition: transform .45s cubic-bezier(.7, 0, .3, 1); }
+html.is-entering .transition { transform: translateX(0); transition: none; }
+html.is-revealing .transition { transform: translateX(101%); transition: transform .55s cubic-bezier(.7, 0, .3, 1); }
+main { animation: page-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .transition { display: none; } main { animation: none; } }

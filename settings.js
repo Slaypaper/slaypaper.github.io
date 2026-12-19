@@ -82,4 +82,33 @@ applyTheme(load("theme") || "Sunset");
 applyFont(load("font") || "google");
 
 
+
+  // ---- Page transitions: wipe across, then reveal the new page --------------
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const html = document.documentElement;
+  if (html.classList.contains("is-entering")) {
+    try { sessionStorage.removeItem("pt"); } catch (e) {}
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      html.classList.remove("is-entering");
+      html.classList.add("is-revealing");
+      setTimeout(() => html.classList.remove("is-revealing"), 700);
+    }));
+  }
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) html.classList.remove("is-leaving", "is-entering", "is-revealing");
+  });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || reduce || e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target && a.target !== "_self") return;
+    if (a.hasAttribute("download")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return; // same page / #anchor
+    e.preventDefault();
+    try { sessionStorage.setItem("pt", "1"); } catch (err) {}
+    html.classList.add("is-leaving");
+    setTimeout(() => { location.href = a.href; }, 450);
+  });
 })();
